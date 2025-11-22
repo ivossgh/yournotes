@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Meus Devocionais{% endblock %}
+
+{% block content %}
+
+<h2>📖 Meus Devocionais</h2>
+
+<a href="{% url 'criar_devocional' %}" class="btn">+ Criar novo devocional</a>
+<br><br>
+
+{% for dev in devocionais %}
+<div class="card">
+    <h3>{{ dev.livro }}</h3>
+    <p><small>Criado em {{ dev.date_add|date:"d/m/Y H:i" }}</small></p>
+    <a href="{% url 'devocional_detail' dev.id %}">Abrir</a>
+</div>
+{% empty %}
+<p>Nenhum devocional criado ainda.</p>
+{% endfor %}
+
+{% endblock %}
