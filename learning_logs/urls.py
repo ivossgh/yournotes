@@ -6,4 +6,5 @@ urlpatterns = [
     path('devocional/<int:id>/', views.devocional_detail, name='devocional_detail'),
     path('devocional/novo/', views.criar_devocional, name='criar_devocional'),
     path('devocional/<int:id>/anotacao/', views.adicionar_anotacao, name='adicionar_anotacao'),
+    path('editar/anotacao/<int:id>/', views.editar_anotacao, name='editar_anotacao'),
 ]

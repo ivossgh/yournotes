@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Editar Anotação{% endblock %}
+
+{% block content %}
+<h2>✏️ Editar anotação de: {{ dev.livro }}</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    <div class="card">
+        <label for="notas">Anotação</label><br>
+        <textarea id="notas" name="notas" rows="8" style="width:100%; padding:10px;" required>{{ anot.notas }}</textarea>
+    </div>
+
+    <br>
+    <button class="btn" type="submit">Salvar alterações</button>
+    <a href="{% url 'devocional_detail' anot.diario.id %}" class="btn" style="background:#888; margin-left:8px;">Cancelar</a>
+</form>
+{% endblock %}

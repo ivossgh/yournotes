@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block title %}Nova Anotação{% endblock %}
+
+{% block content %}
+
+<h2>✍️ Nova anotação para {{ dev.livro }}</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    
+    <div class="card">
+        <textarea name="notas" rows="6" style="width:100%; padding:10px;" placeholder="Escreva seu devocional aqui..." required></textarea>
+    </div>
+
+    <button class="btn" type="submit">Salvar</button>
+</form>
+
+{% endblock %}
