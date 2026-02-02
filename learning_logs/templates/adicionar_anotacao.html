@@ -1,19 +1,75 @@
-{% extends 'base.html' %}
+{% load static %}
 
-{% block title %}Nova Anotação{% endblock %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Notes - {{ capitulo.titulo }}</title>
 
-{% block content %}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/anotacao.css' %}">
+    <link rel="stylesheet" href="{% static 'css/geral.css' %}">
+</head>
 
-<h2>✍️ Nova anotação para {{ dev.livro }}</h2>
+<body class="editor-page">
+    {% include 'components/_header.html' %}
 
-<form method="POST">
-    {% csrf_token %}
-    
-    <div class="card">
-        <textarea name="notas" rows="6" style="width:100%; padding:10px;" placeholder="Escreva seu devocional aqui..." required></textarea>
+    <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf_token }}">
+
+    <div class="editor-toolbar">
+        <button id="btn-editar" type="button" class="btn">
+            <i class="fas fa-pen"></i> Editar
+        </button>
+
+        <button id="btn-salvar" type="button" class="btn btn-primary">
+            <i class="fas fa-save"></i> Salvar
+        </button>
     </div>
 
-    <button class="btn" type="submit">Salvar</button>
-</form>
+    <main class="editor-container" id="editor-container">
 
-{% endblock %}
+        <div
+            id="editor"
+            data-anotacao-id="{{ anotacao.id|default:'' }}"
+            data-devocional-id="{{ devocional.id }}"
+            data-capitulo-id="{{ capitulo.id }}"
+        >
+            {% if anotacao and anotacao.notas %}
+                {% for bloco in anotacao.notas %}
+                    <div
+                        class="block"
+                        data-type="{{ bloco.type|default:'paragraph' }}"
+                        contenteditable="true"
+                    >
+                        {{ bloco.content|safe }}
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div
+                    class="block"
+                    data-type="paragraph"
+                    contenteditable="true"
+                    data-placeholder="Comece suas anotações ou digite '.' para comandos..."
+                ></div>
+            {% endif %}
+        </div>
+
+    </main>
+
+    <div id="command-menu" hidden>
+        <div class="menu-item" data-command="heading-1"><i class="fas fa-heading"></i> Título 1</div>
+        <div class="menu-item" data-command="heading-2"><i class="fas fa-heading"></i> Título 2</div>
+        <div class="menu-item" data-command="paragraph"><i class="fas fa-paragraph"></i> Parágrafo</div>
+        <div class="menu-item" data-command="list"><i class="fas fa-list"></i> Lista</div>
+        <div class="menu-item" data-command="quote"><i class="fas fa-quote-right"></i> Citação</div>
+        <div class="menu-item" data-command="code"><i class="fas fa-code"></i> Código</div>
+        <div class="menu-item" data-command="divider"><i class="fas fa-minus"></i> Divisão</div>
+    </div>
+
+    {% include "anot_coment.html" %}
+    {% include 'components/_footer.html' %}
+
+    <script src="{% static 'js/anotacao.js' %}"></script>
+</body>
+</html>

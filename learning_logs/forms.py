@@ -11,7 +11,8 @@ class DevocionalForm(forms.ModelForm):
 class AnotacaoForm(forms.ModelForm):
     class Meta:
         model = Anotacao
-        fields = ['notas']
+        fields = ['title', 'notas']
         labels = {'notas': 'Anotações'}
         widgets = {'notas': forms.Textarea(attrs={'cols': 80})}
-    
+
+

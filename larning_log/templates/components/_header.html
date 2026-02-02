@@ -1,0 +1,23 @@
+<header>
+    <div class="container">
+        <!-- LADO ESQUERDO -->
+        <div class="header-left">
+            <a href="{% url 'devocional_list' %}">
+                <i class="fa-solid fa-book"></i> Your notes
+            </a>
+        </div>
+
+        <!-- LADO DIREITO -->
+        <div class="header-right">
+           
+
+            <button id="theme-toggle" class="btn-modern" style="padding: 0.5rem 1rem;">
+                🌓 Tema
+            </button>
+
+            <div class="user-avatar">
+                {{ request.user.username|first|upper }}
+            </div>
+        </div>
+    </div>
+</header>

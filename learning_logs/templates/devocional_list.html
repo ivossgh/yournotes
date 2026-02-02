@@ -1,23 +1,56 @@
-{% extends 'base.html' %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Your Notes</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-{% block title %}Meus Devocionais{% endblock %}
+  <link rel="stylesheet" href="{% static 'css/geral.css' %}">
+  <link rel="stylesheet" href="{% static 'css/listagem.css' %}">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
 
-{% block content %}
+{% include 'components/_header.html' %}
 
-<h2>📖 Meus Devocionais</h2>
+<main class="page">
 
-<a href="{% url 'criar_devocional' %}" class="btn">+ Criar novo devocional</a>
+  <header class="page-header">
+    <h1 class="page-title">📖 Anotacoes</h1>
+  </header>
 
-<br><br>
+  <section class="card-list">
 
-{% for dev in devocionais %}
-<div class="card">
-    <h3>{{ dev.livro }}</h3>
-    <p><small>Criado em {{ dev.date_add|date:"d/m/Y H:i" }}</small></p>
-    <a href="{% url 'devocional_detail' dev.id %}">Abrir</a>
-</div>
-{% empty %}
-<p>Nenhum devocional criado ainda.</p>
-{% endfor %}
+    {% for devocional in devocionais %}
+      <a href="{% url 'devocional_detail' devocional.id %}"
+         class="note-card">
+        <div>
+          <h3 class="note-title">
+            {{ devocional.livro }}
+          </h3>
 
-{% endblock %}
+          <p class="note-preview">
+            {{ devocional.capitulos.count }} capítulo(s)
+          </p>
+        </div>
+
+        <div class="note-footer">
+          {{ devocional.date_add|date:"d/m/Y" }}
+        </div>
+      </a>
+    {% empty %}
+      <p class="text-muted">Nenhum devocional criado ainda.</p>
+    {% endfor %}
+
+    <!-- Criar devocional -->
+    <a href="{% url 'devocional_create' %}" class="note-card new-card">
+      + Novo Devocional
+    </a>
+
+  </section>
+
+</main>
+    
+</body>
+</html>

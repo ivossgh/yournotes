@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ devocional.livro }}{% endblock %}
+
+{% block content %}
+{% include 'components/_header.html' %}
+<h2 class="mb-3">📖 {{ devocional.livro }}</h2>
+
+<link rel="stylesheet" href="{% static 'css/geral.css' %}">
+
+<a href="{% url 'capitulo_create' devocional.id %}"
+   class="btn btn-sm btn-outline-primary mb-4">
+  + Novo capítulo
+</a>
+
+{% for capitulo in capitulos %}
+  <div class="card mb-3">
+    <div class="card-body">
+
+      <div class="d-flex justify-content-between align-items-center">
+        <h5>{{ capitulo.titulo }}</h5>
+
+        <a href="{% url 'criar_anotacao' capitulo.id %}"
+           class="btn btn-sm btn-primary">
+          + Nova anotação
+        </a>
+      </div>
+
+      <hr>
+
+      {% if capitulo.anotacoes.exists %}
+        <ul class="list-unstyled mt-3">
+          {% for anotacao in capitulo.anotacoes.all %}
+            <li class="mb-2">
+              <span class="text-muted">📝</span>
+
+              <!-- ✏️ EDITAR (AGORA NO LUGAR CERTO) -->
+              <a href="{% url 'anotacao_edit' anotacao.id %}"
+                 class="text-decoration-none">
+                <strong>{{ anotacao.title }}</strong>
+              </a>
+
+              <small class="ms-2">
+                <a href="{% url 'anotacao_detail' anotacao.id %}"
+                   class="text-muted">
+                  (ver detalhes)
+                </a>
+              </small>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="text-muted mt-2">
+          Sem anotações registradas para este capítulo.
+        </p>
+      {% endif %}
+
+    </div>
+  </div>
+{% endfor %}
+{% endblock %}
