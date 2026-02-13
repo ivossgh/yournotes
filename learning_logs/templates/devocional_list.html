@@ -1,56 +1,168 @@
+{% extends "base.html" %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-  <meta charset="UTF-8">
-  <title>Your Notes</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <link rel="stylesheet" href="{% static 'css/geral.css' %}">
-  <link rel="stylesheet" href="{% static 'css/listagem.css' %}">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-</head>
-<body>
+{% block content %}
 
+<link rel="stylesheet" href="{% static 'css/app.css' %}">
+<link rel="stylesheet" href="{% static 'css/notasShort.css' %}">
+<link rel="stylesheet" href="{% static 'css/header.css' %}">
+<link rel="stylesheet" href="{% static 'css/footer.css' %}">
+
+<script src="{% static 'js/notasShort.js' %}" type="module" defer></script>
+<script src="{% static 'js/devocionalJs.js' %}" type="module" defer></script>
 {% include 'components/_header.html' %}
 
-<main class="page">
+<main class="devocionais-page">
 
-  <header class="page-header">
-    <h1 class="page-title">📖 Anotacoes</h1>
-  </header>
+        <div style="display: flex; gap: .5rem;">
+            <button class="add-note-btn" id="btnAddNota" type="button">
+                + Add Nota
+            </button>
 
-  <section class="card-list">
-
-    {% for devocional in devocionais %}
-      <a href="{% url 'devocional_detail' devocional.id %}"
-         class="note-card">
-        <div>
-          <h3 class="note-title">
-            {{ devocional.livro }}
-          </h3>
-
-          <p class="note-preview">
-            {{ devocional.capitulos.count }} capítulo(s)
-          </p>
+            <button class="btn-primary" id="btnAddDevocional" type="button">
+                + Anotacao
+            </button>
         </div>
 
-        <div class="note-footer">
-          {{ devocional.date_add|date:"d/m/Y" }}
-        </div>
-      </a>
-    {% empty %}
-      <p class="text-muted">Nenhum devocional criado ainda.</p>
-    {% endfor %}
+    <section class="devocionais-header">
+        <h1>Meu Caderno</h1>
+    </section>
 
-    <!-- Criar devocional -->
-    <a href="{% url 'devocional_create' %}" class="note-card new-card">
-      + Novo Devocional
-    </a>
+    <!-- LISTA DE NOTAS (render JS) -->
+    <section id="notesList" class="notes-list"></section>
 
-  </section>
+    {% if versiculo %}
+    <section class="versiculo-diario">
+        <h2>📖 Leitura do Dia</h2>
+        <blockquote>
+            "{{ versiculo.texto }}"
+        </blockquote>
+        <cite>
+            — {{ versiculo.livro }} {{ versiculo.capitulo }}:{{ versiculo.versiculo }}
+        </cite>
+    </section>
+    {% endif %}
+
+    <section class="devocionais-grid">
+        {% for d in devocionais %}
+            <a href="{% url 'devocional_detail' d.id %}" class="devocional-card">
+                <div class="card-title">{{ d.livro }}</div>
+                <div class="card-meta">
+                    Criado em {{ d.date_add|date:"d M Y" }}
+                </div>
+            </a>
+        {% empty %}
+            <p class="empty-state">
+                Nenhum devocional criado ainda.
+            </p>
+        {% endfor %}
+    </section>
 
 </main>
+
+<!--  Nova anotacao  -->
+<dialog id="devocionalDialog" class="modal">
     
-</body>
-</html>
+
+    <div class="dialog-content">
+
+        <header class="dialog-header">
+            <h2 class="dialog-title">Nova Anotacao</h2>
+            <button
+                type="button"
+                class="close-btn"
+                aria-label="Fechar"
+                onclick="closeDevocionalDialog()"
+            >
+                ×
+            </button>
+        </header>
+
+        <form id="devocionalForm" method="post">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="devocionalLivro">Livro / Tema</label>
+                <input
+                    type="text"
+                    id="devocionalLivro"
+                    name="livro"
+                    placeholder="Ex: Evangelho de Marcos"
+                    autocomplete="off"
+                    required
+                >
+            </div>
+
+            <footer class="dialog-actions">
+                <button
+                    type="button"
+                    class="cancel-btn"
+                    onclick="closeDevocionalDialog()"
+                >
+                    Cancelar
+                </button>
+
+                <button
+                    type="submit"
+                    class="save-btn"
+                >
+                    Criar Devocional
+                </button>
+            </footer>
+        </form>
+
+    </div>
+
+</dialog>
+
+<!-- Novo postit-->
+ 
+<dialog id="noteDialog">
+    
+    <div class="dialog-content">
+
+        <div class="dialog-header">
+            <h2 class="dialog-title">Adicionar Nova Nota</h2>
+            <button type="button" class="close-btn" onclick="closeNoteDialog()">×</button>
+        </div>
+
+        <form id="noteForm" method="post">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="noteTitle">Título</label>
+                <input
+                    type="text"
+                    id="noteTitle"
+                    name="title"
+                    placeholder="Adicione seu título..."
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="noteContent">Conteúdo</label>
+                <textarea
+                    id="noteContent"
+                    name="content"
+                    placeholder="Adicione sua nota... (Máx: 400 caracteres)"
+                    required
+                ></textarea>
+            </div>
+
+            <div class="dialog-actions">
+                <button type="button" class="cancel-btn" onclick="closeNoteDialog()">
+                    Cancelar
+                </button>
+                <button type="submit" class="save-btn">
+                    Salvar Nota
+                </button>
+            </div>
+        </form>
+
+    </div>
+</dialog>
+
+{% include 'components/_footer.html' %}
+
+{% endblock %}

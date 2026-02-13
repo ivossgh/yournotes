@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<!-- CSS -->
+<link rel="stylesheet" href="{% static 'css/header.css' %}">
+<link rel="stylesheet" href="{% static 'css/footer.css' %}">
+<link rel="stylesheet" href="{% static 'css/devocional_detail.css' %}">
+
+<!-- JS -->
+<script src="{% static 'js/devocional_detail.js' %}" type="module" defer></script>
+
+<!-- HEADER GLOBAL -->
+{% include 'components/_header.html' %}
+
+<main class="devocionais-page">
+
+    <!-- HEADER DA PÁGINA -->
+    <header class="devocionais-header">
+        <h1>{{ devocional.livro }}</h1>
+
+        <button
+            class="btn-primary"
+            id="btnAddCapitulo"
+            type="button"
+        >
+            + Novo Capítulo
+        </button>
+    </header>
+
+    <!-- APP DEVOCIONAL -->
+    <section id="devocionalApp" data-devocional-id="{{ devocional.id }}">
+
+        <!-- CONTAINER DOS CAPÍTULOS -->
+        <div class="capitulos-container">
+
+            {% for cap in capitulos %}
+                <section class="capitulo-section" data-capitulo-id="{{ cap.id }}">
+
+                    <header class="capitulo-header">
+                        <h2>Capítulo: {{ cap.titulo }}</h2>
+
+                        <a href="{% url 'editor' cap.id %}" class="btn-primary">
+                            + Nova Anotação
+                        </a>
+                    </header>
+
+                    {% if cap.anotacoes.exists %}
+                        <div class="anotacoes-grid">
+                            {% for anotacao in cap.anotacoes.all %}
+                                <a
+                                    href="{% url 'editor' cap.id %}?anotacao={{ anotacao.id }}"
+                                    class="anotacao-card"
+                                >
+                                    <div class="card-title">
+                                        {{ anotacao.title|default:"Anotação sem título" }}
+                                    </div>
+
+                                    <div class="card-meta">
+                                        Atualizada em {{ anotacao.updated|date:"d M Y" }}
+                                    </div>
+                                </a>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p class="empty-state">
+                            Nenhuma anotação ainda.
+                        </p>
+                    {% endif %}
+
+                </section>
+            {% empty %}
+                <p class="empty-state">
+                    Nenhum capítulo criado ainda.
+                </p>
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- MODAL NOVO CAPÍTULO -->
+<dialog id="capituloDialog" class="modal">
+    <div class="dialog-content">
+
+        <header class="dialog-header">
+            <h2 class="dialog-title">Novo Capítulo</h2>
+            <button
+                type="button"
+                class="close-btn"
+                aria-label="Fechar"
+                onclick="closeCapituloDialog()"
+            >
+                ×
+            </button>
+        </header>
+
+        <form id="capituloForm">
+            {% csrf_token %}
+
+            <input
+                type="hidden"
+                name="devocional_id"
+                value="{{ devocional.id }}"
+            >
+
+            <div class="form-group">
+                <label for="capituloTitulo">Título do Capítulo</label>
+                <input
+                    type="text"
+                    id="capituloTitulo"
+                    name="titulo"
+                    placeholder="Ex: Capítulo 1"
+                    required
+                >
+            </div>
+
+            <footer class="dialog-actions">
+                <button
+                    type="button"
+                    class="cancel-btn"
+                    onclick="closeCapituloDialog()"
+                >
+                    Cancelar
+                </button>
+
+                <button
+                    type="submit"
+                    class="save-btn"
+                >
+                    Criar Capítulo
+                </button>
+            </footer>
+        </form>
+
+    </div>
+    
+</dialog>
+
+{% include 'components/_footer.html' %}
+
+{% endblock %}

@@ -1,0 +1,79 @@
+/* Página */
+.devocionais-page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+}
+
+/* Header */
+.devocionais-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.devocionais-header h1 {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: #111;
+}
+
+/* Botão */
+.btn-primary {
+    background: #111;
+    color: #fff;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.btn-primary:hover {
+    background: #333;
+}
+
+/* Grid de cards */
+.devocionais-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1rem;
+}
+
+/* Card */
+.devocional-card {
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    padding: 1rem;
+    text-decoration: none;
+    color: inherit;
+    transition: box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+.devocional-card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    transform: translateY(-2px);
+}
+
+/* Título do card */
+.card-title {
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+    color: #111;
+}
+
+/* Meta */
+.card-meta {
+    font-size: 0.75rem;
+    color: #777;
+}
+
+/* Estado vazio */
+.empty-state {
+    color: #666;
+    font-size: 0.95rem;
+    margin-top: 2rem;
+}

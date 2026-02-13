@@ -1,0 +1,95 @@
+/* ================= HEADER ================= */
+.app-header {
+    width: 100%;
+    border-bottom: 1px solid var(--border-color);
+    background-color: var(--bg-body);
+}
+
+.app-header__container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0.9rem 1.5rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Logo */
+.app-header__logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--text-color);
+}
+
+.app-header__logo i {
+    font-size: 1rem;
+}
+
+/* Tema */
+.theme-selector {
+    padding: 0.35rem 0.6rem;
+    font-size: 0.85rem;
+
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+
+    background-color: var(--bg-body);
+    color: var(--text-color);
+
+    cursor: pointer;
+}
+
+/* Responsivo */
+@media (max-width: 600px) {
+    .app-header__container {
+        padding: 0.8rem 1rem;
+    }
+
+    .theme-selector {
+        font-size: 0.8rem;
+    }
+}
+
+/* LOGIN */
+
+.app-header__right {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+}
+
+.header-btn {
+    padding: .45rem .75rem;
+    border-radius: 6px;
+    font-size: .85rem;
+    text-decoration: none;
+    transition: background .2s;
+}
+
+.header-btn.login {
+    color: var(--text-color);
+}
+
+.header-btn.cadastro {
+    background: var(--primary-color);
+    color: white;
+}
+
+.header-btn.logout {
+    color: #ff6b6b;
+}
+
+.header-btn:hover {
+    opacity: .85;
+}
+
+.user-name {
+    font-size: .85rem;
+    opacity: .8;
+}

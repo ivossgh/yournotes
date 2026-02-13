@@ -1,0 +1,118 @@
+/* ================= COMENTÁRIOS ================= */
+
+.notes__comments-container {
+    margin-top: 3.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-color, #e5e5e5);
+}
+
+/* Header */
+.notes__comments-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 1.2rem;
+}
+
+/* ================= FORM ================= */
+
+.notes__comment-input-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-bottom: 2rem;
+}
+
+.notes__comment-field {
+    width: 100%;
+    min-height: 90px;
+    resize: vertical;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    padding: 0.7rem 0.8rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    font-family: inherit;
+    background: #fafafa;
+    color: #333;
+}
+
+.notes__comment-field::placeholder {
+    color: #aaa;
+}
+
+.notes__comment-field:focus {
+    outline: none;
+    border-color: #cfd8ff;
+    background: #fff;
+}
+
+/* Botão postar */
+.notes__comment-submit {
+    align-self: flex-end;
+    background: transparent;
+    border: none;
+    font-size: 0.85rem;
+    color: #3b82f6;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.2rem 0;
+}
+
+.notes__comment-submit:hover {
+    text-decoration: underline;
+}
+
+/* ================= LISTA ================= */
+
+.notes__comments-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+}
+
+/* Comentário */
+.notes__comment {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+/* Autor */
+.notes__comment-author {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #444;
+}
+
+/* Conteúdo */
+.notes__comment-content {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #2b2b2b;
+    
+}
+
+/* Meta */
+.notes__comment-meta {
+    font-size: 0.7rem;
+    color: #999;
+}
+
+/* Empty */
+.notes__no-comments {
+    font-size: 0.85rem;
+    color: #999;
+    font-style: italic;
+}
+
+/* Disabled */
+.notes__comment-disabled {
+    font-size: 0.85rem;
+    color: #999;
+}

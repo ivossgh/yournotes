@@ -1,0 +1,64 @@
+{% load static %}
+
+<div class="notes__comments-container">
+    <div class="notes__comments-header">
+        <i class="fa-regular fa-comment-dots"></i>
+        <span>Comentários</span>
+    </div>
+
+    {% if anotacao %}
+    <form
+        method="post"
+        action="{% url 'criar_comentario' anotacao.id %}"
+        id="comment-form"
+        class="notes__comment-input-wrapper"
+    >
+        {% csrf_token %}
+
+        <textarea 
+            name="conteudo"
+            id="comment-text" 
+            class="notes__comment-field" 
+            placeholder="Escreva um comentário ou reflexão..."
+            required
+        ></textarea>
+        
+        <button 
+            type="submit" 
+            class="notes__comment-submit"
+            id="btn-postar-comentario"
+        >
+            <i class="fa-solid fa-paper-plane"></i> Postar
+        </button>
+    </form>
+    {% else %}
+        <p class="notes__comment-disabled">
+            Crie uma nota para poder comentar.
+        </p>
+    {% endif %}
+
+    <div 
+        id="comments-display-area" 
+        class="notes__comments-list"
+    >
+        {% for comentario in comentarios %}
+            <div class="notes__comment">
+                <div class="notes__comment-author">
+                    {{ comentario.autor.username }}
+                </div>
+
+                <div class="notes__comment-content">
+                    {{ comentario.conteudo }}
+                </div>
+
+                <div class="notes__comment-meta">
+                    {{ comentario.criado_em|date:"d/m/Y " }}
+                </div>
+            </div>
+        {% empty %}
+            <p class="notes__no-comments">
+                Nenhum comentário ainda.
+            </p>
+        {% endfor %}
+    </div>
+</div>

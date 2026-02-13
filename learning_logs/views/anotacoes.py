@@ -1,142 +1,156 @@
+# views.py
+import json
+from django.http import HttpResponseBadRequest, JsonResponse
+from django.views.decorators.csrf import csrf_exempt
 from django.contrib.auth.decorators import login_required
-from django.http import JsonResponse
+from learning_logs.models import Anotacao, NotaSimples
+from learning_logs.models.comentario import Comentario
+from learning_logs.models import Devocional, Capitulo
 from django.shortcuts import render, get_object_or_404
-from learning_logs.models.devocional import Devocional, Capitulo
-from learning_logs.models.anotacao import Anotacao
-import json
-
-
-
-import json
-from django.http import JsonResponse
-from django.contrib.auth.decorators import login_required
-from django.shortcuts import get_object_or_404
-from learning_logs.models import Anotacao, Devocional, Capitulo
-
+from django.views.decorators.http import require_POST
 
 @login_required
-def salvar_anotacao(request):
-    if request.method != "POST":
-        return JsonResponse({"error": "Método não permitido"}, status=405)
+def anotacoes_view(request):
 
-    try:
-        data = json.loads(request.body)
+    # GET → listar anotações
 
-        anotacao_id = data.get("id")
-        devocional_id = data["devocional_id"]
-        capitulo_id = data["capitulo_id"]
-        title = data.get("title", "")
-        notas = data.get("notas", [])
+    if request.method == "GET":
+        capitulo_id = request.GET.get("capitulo")
 
-        # 🔐 Garantias de segurança
-        devocional = get_object_or_404(
-            Devocional,
-            id=devocional_id,
-            dono=request.user
-        )
+        anotacoes = Anotacao.objects.filter(
+            capitulo_id=capitulo_id,
+            usuario=request.user
+        ).order_by("-updated")
 
-        capitulo = get_object_or_404(
-            Capitulo,
-            id=capitulo_id,
-            devocional=devocional
-        )
+        data = [
+            {
+                "id": a.id,
+                "title": a.title or "",
+                "body": a.notas or "",
+                "updated": a.updated.isoformat(),
+            }
+            for a in anotacoes
+        ]
+
+        return JsonResponse(data, safe=False)
+
+
+    # POST → criar / editar
+
+    if request.method == "POST":
+        try:
+            payload = json.loads(request.body)
+        except json.JSONDecodeError:
+            return HttpResponseBadRequest("JSON inválido")
+
+        anotacao_id = payload.get("id")
 
         if anotacao_id:
-            # ✏️ UPDATE
-            anotacao = get_object_or_404(
-                Anotacao,
+            anotacao = Anotacao.objects.get(
                 id=anotacao_id,
-                usuario=request.user,
-                capitulo=capitulo,
-                devocional=devocional
+                usuario=request.user
             )
         else:
-            # ➕ CREATE
             anotacao = Anotacao(
                 usuario=request.user,
-                devocional=devocional,
-                capitulo=capitulo
+                capitulo=Capitulo.objects.get(id=payload["capitulo_id"]),
+                devocional=Devocional.objects.get(id=payload["devocional_id"]),
             )
 
-        anotacao.title = title
-        anotacao.notas = notas
+        anotacao.title = payload.get("title", "")
+        anotacao.notas = payload.get("body", "")
+
+
         anotacao.save()
 
-        return JsonResponse({
-            "success": True,
-            "id": anotacao.id
-        })
+        return JsonResponse({"status": "ok", "id": anotacao.id})
 
-    except Exception as e:
-        return JsonResponse({"error": str(e)}, status=400)
-
+    return HttpResponseBadRequest("Método não permitido")
 
 
 
 @login_required
-def criar_anotacao(request, capitulo_id):
-    capitulo = get_object_or_404(
-        Capitulo,
-        id=capitulo_id,
-        devocional__dono=request.user
-    )
-    
-    # 🔍 Busca o ID na URL para saber se é edição
-    anotacao_id = request.GET.get('id')
-    anotacao = None
-    if anotacao_id:
-        anotacao = Anotacao.objects.filter(id=anotacao_id, usuario=request.user).first()
+def editor_view(request, capitulo_id):
+    capitulo = get_object_or_404(Capitulo, id=capitulo_id)
 
-    return render(request, "adicionar_anotacao.html", {
+    anotacao_id = request.GET.get("anotacao")
+
+    if anotacao_id:
+        anotacao = get_object_or_404(
+            Anotacao,
+            id=anotacao_id,
+            capitulo=capitulo,
+            usuario=request.user
+        )
+    else:
+        anotacao = None
+
+    comentarios = Comentario.objects.filter(
+        anotacao=anotacao,
+        parent__isnull=True
+    ).select_related("autor").order_by("criado_em")
+
+    return render(request, "notes.html", {
         "capitulo": capitulo,
         "devocional": capitulo.devocional,
-        "anotacao": anotacao # <--- Agora ele passa a nota se ela existir
+        "anotacao": anotacao,
+        "comentarios": comentarios,
     })
 
+
+
+
 @login_required
-def editar_anotacao(request, anotacao_id):
-    anotacao = get_object_or_404(
-        Anotacao,
-        id=anotacao_id,
-        usuario=request.user
+def anotacao_delete(request, pk):
+    if request.method == "DELETE":
+        Anotacao.objects.filter(
+            id=pk,
+            usuario=request.user
+        ).delete()
+
+        return JsonResponse({"status": "deleted"})
+
+    return HttpResponseBadRequest("Método não permitido")
+
+
+
+@login_required
+@require_POST
+def create_nota(request):
+    title = request.POST.get('title', '').strip()
+    content = request.POST.get('content', '').strip()
+
+    if not title or not content:
+        return JsonResponse(
+            {'error': 'Campos obrigatórios'},
+            status=400
+        )
+
+    nota = NotaSimples.objects.create(
+        user=request.user,
+        title=title,
+        content=content
     )
 
-    return render(request, "adicionar_anotacao.html", {
-        "capitulo": anotacao.capitulo,
-        "devocional": anotacao.capitulo.devocional,
-        "anotacao": anotacao
+    return JsonResponse({
+        'id': nota.id,
+        'title': nota.title,
+        'content': nota.content,
+        'created_at': nota.created_at.strftime('%d/%m/%Y %H:%M')
     })
-
-
 
 @login_required
-def lista_anotacoes(request):
-    anotacoes = Anotacao.objects.filter(usuario=request.user)
-    return render(request, 'devocional_list.html', {
-        'anotacoes': anotacoes
-    })
+def listar_notas(request):
+    notas = NotaSimples.objects.filter(user=request.user).order_by('-created_at')
 
+    data = [
+        {
+            "id": nota.id,
+            "title": nota.title,
+            "content": nota.content,
+            "created_at": nota.created_at.strftime("%d/%m/%Y "), # %H:%M - Voce pode colocar o horario tbm
+        }
+        for nota in notas
+    ]
 
-
-@login_required
-def anotacao_detail(request, anotacao_id):
-    anotacao = get_object_or_404(
-        Anotacao,
-        id=anotacao_id,
-        usuario=request.user
-    )
-
-    return render(request, 'detail_anotacao.html', {
-        'anotacao': anotacao,
-        'capitulo': anotacao.capitulo,
-        'devocional': anotacao.capitulo.devocional
-    })
-
-
-
-
-
-
-
-
-
+    return JsonResponse(data, safe=False)

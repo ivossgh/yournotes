@@ -3,10 +3,20 @@ from django.contrib.auth.models import User
 
 class Devocional(models.Model):
 
+    VISIBILIDADE_ESC = [
+        ('privada', 'Privada'),
+        ('publico', 'Publico'),
+    ]
+    STATUS_ESC = [
+        ('rascunho','Rascunho'),
+        ('publicado','Publicado'),
+    ]
+
     livro = models.CharField(max_length=50)
     dono = models.ForeignKey(User, on_delete=models.CASCADE, related_name='devocionais_criados') #adcionei para passar todos os dados a esse id
     date_add = models.DateTimeField(auto_now_add=True)
-
+    visivel = models.CharField(max_length=15, choices=VISIBILIDADE_ESC,default='privada')
+    status = models.CharField(max_length=15, choices=STATUS_ESC,default='rascunho')
 
 
     def __str__(self):

@@ -1,23 +1,43 @@
-<header>
-    <div class="container">
-        <!-- LADO ESQUERDO -->
-        <div class="header-left">
-            <a href="{% url 'devocional_list' %}">
-                <i class="fa-solid fa-book"></i> Your notes
+<header class="app-header">
+    <div class="app-header__container">
+
+        <!-- LOGO -->
+        <div class="app-header__left">
+            <a href="{% url 'devocional_list' %}" class="app-header__logo">
+                <i class="fa-solid fa-book"></i>
+                <span>Your Notes</span>
             </a>
         </div>
 
-        <!-- LADO DIREITO -->
-        <div class="header-right">
-           
+        <!-- AÇÕES -->
+        <div class="app-header__right">
 
-            <button id="theme-toggle" class="btn-modern" style="padding: 0.5rem 1rem;">
-                🌓 Tema
-            </button>
+            <select id="seletorTema" class="theme-selector">
+                <option value="nord">Nord (Escuro Relaxante)</option>
+                <option value="sepia">Sepia (Conforto de Leitura)</option>
+                <option value="gruvbox">Gruvbox (Retrô Profissional)</option>
+                <option value="light">Claro Padrão</option>
+            </select>
 
-            <div class="user-avatar">
-                {{ request.user.username|first|upper }}
-            </div>
+            {% if user.is_authenticated %}
+                <span class="user-name">
+                    Olá, {{ user.username }}
+                </span>
+
+                <a href="{% url 'logout' %}" class="header-btn logout">
+                    Sair
+                </a>
+            {% else %}
+                <a href="{% url 'login' %}" class="header-btn login">
+                    Entrar
+                </a>
+
+                <a href="{% url 'cadastro' %}" class="header-btn cadastro">
+                    Criar conta
+                </a>
+            {% endif %}
+
         </div>
+
     </div>
 </header>

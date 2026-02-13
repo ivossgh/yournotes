@@ -1,9 +1,9 @@
 from django.db import models
 
 class VersiculoDiario(models.Model):
-    livro = models.CharField(max_length=20)
-    capitulo = models.IntegerField()
-    versiculo = models.IntegerField()
+    livro = models.CharField(max_length=20, null=True, blank=True)
+    capitulo = models.IntegerField(null=True, blank=True)
+    versiculo = models.IntegerField(null=True, blank=True)
     texto = models.TextField()
 
     class Meta:

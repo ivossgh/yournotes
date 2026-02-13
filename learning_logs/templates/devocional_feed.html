@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>📚 Leituras em Destaque</h1>
+
+<section class="feed">
+    {% for d in devocionais %}
+        <article class="feed-card">
+            <h2>{{ d.livro }}</h2>
+            <p class="meta">
+                por {{ d.dono.username }} · {{ d.date_add|date:"d M Y" }}
+            </p>
+
+            <a href="{% url 'devocional_public_detail' d.id %}">
+                Ler →
+            </a>
+        </article>
+    {% endfor %}
+</section>
+{% endblock %}

@@ -1,90 +1,33 @@
+# urls.py
 from django.urls import path
-from .import views
-
-from learning_logs.views import (
-    devocionais,
-    anotacoes,
-    capitulo,
-    comentario
-)
 
 
+from . import views
 
 urlpatterns = [
+    path('api/notas/create/', views.create_nota, name='nota_create'),
+    path("api/notas/", views.listar_notas, name="api_listar_notas"),
 
-    # =========================
-    # HOME
-    # =========================
-    path(
-        '',
-        devocionais.devocional_list,
-        name='devocional_list'
-    ),
+    path("api/devocionais/<int:devocional_id>/capitulos/create/",views.capitulo_create,name="capitulo_create"),
 
-    # =========================
-    # DEVOCIONAIS
-    # =========================
-    path(
-        'devocionais/',
-        devocionais.devocional_list,
-        name='devocional_list'
-    ),
+    path('leituras/', views.devocional_public, name='devocional_public_list'),
 
-    # 👉 TEM QUE VIR ANTES DO <token>
-    path(
-        'devocionais/novo/',
-        devocionais.criar_devocional,
-        name='devocional_create'
-    ),
+    path("anotacoes/", views.anotacoes_view, name="anotacoes"),
+    path("anotacoes/<int:pk>/", views.anotacao_delete, name="anotacao_delete"),
+    ##path("anotacoes/<int:anotacao_id>/salvar/",views.anotacao_salvar,name="anotacao_salvar"),
 
-    # DEVOCIONAL DETALHE
-    path(
-        'devocionais/<int:devocional_id>/',
-        devocionais.devocional_detail,
-        name='devocional_detail'
-    ),
 
-    # =========================
-    # CAPÍTULOS
-    # =========================
-    path(
-        'devocionais/<int:devocional_id>/capitulos/novo/',
-        capitulo.criar_capitulo,
-        name='capitulo_create'
-    ),
+    path("editor/<int:capitulo_id>/", views.editor_view, name="editor"),
+    
+    path("caderno/", views.devocional_list, name="devocional_list"),
 
-    # =========================
-    # ANOTAÇÕES
-    # =========================
-    path(
-        'capitulo/<int:capitulo_id>/nova-anotacao/',
-        anotacoes.criar_anotacao,
-        name='criar_anotacao'
-    ),
-    path(
-        "anotacoes/salvar/",
-        anotacoes.salvar_anotacao,
-        name="anotacao_salvar"
-    ),
+    path("api/devocionais/", views.api_devocional_list, name="api_devocional_list"),
+    path("api/devocionais/create/", views.api_devocional_create, name="api_devocional_create"),
 
-    path(
-        'anotacoes/<int:anotacao_id>/editar/',
-        anotacoes.editar_anotacao,
-        name='anotacao_edit'
-    ),
-    path(
-        'anotacoes/<int:anotacao_id>/',
-        anotacoes.anotacao_detail,
-        name='anotacao_detail'
-    ),
+    path("devocionais/<int:devocional_id>/", views.devocional_detail, name="devocional_detail"),
 
-    # =========================
-    # COMENTÁRIOS
-    # =========================
-    path(
-        'anotacoes/<int:anotacao_id>/comentario/novo/',
-        comentario.criar_comentario,
-        name='comentario_create'
+    path("devocionais/<int:devocional_id>/capitulo/novo/", views.capitulo_create,name="capitulo_create"),
+
+    path('anotacoes/<int:anotacao_id>/comentarios/criar/',views.criar_comentario,name='criar_comentario'
     ),
 ]
-

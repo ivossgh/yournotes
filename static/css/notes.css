@@ -1,0 +1,265 @@
+/* ================= RESET BÁSICO ================= */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #fafafa;
+    color: #1f1f1f;
+    margin: 0;
+}
+
+/* ================= LAYOUT PRINCIPAL ================= */
+.notes {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 4rem 2rem 6rem;
+}
+
+/* ================= EDITOR ================= */
+.notes__preview {
+    display: flex;
+    flex-direction: column;
+}
+
+/* ================= TÍTULO ================= */
+.notes__title {
+    border: none;
+    outline: none;
+    font-size: 2.4rem;
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 1.2rem;
+    background: transparent;
+    color: #1f1f1f;
+}
+
+.notes__title::placeholder {
+    color: #b5b5b5;
+}
+
+/* ================= TEXTO ================= */
+.notes__body {
+    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 1.06rem;
+    line-height: 1.75;
+    letter-spacing: 0.01em;
+    font-weight: 400;
+
+    border: none;
+    outline: none;
+    resize: none;
+    min-height: 500px;
+    background: transparent;
+    color: #1f1f1f;
+    padding: 0;
+}
+
+
+/* Placeholder elegante */
+.notes__body::placeholder {
+    color: #b5b5b5;
+}
+
+/* ================= FOCO DE ESCRITA ================= */
+.notes__preview:focus-within .notes__title,
+.notes__preview:focus-within .notes__body {
+    caret-color: #3b82f6;
+}
+
+/* ================= COMENTÁRIOS ================= */
+#persistent-comments {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #e5e5e5;
+}
+
+/* ================= FOOTER ================= */
+.custom-footer {
+    text-align: center;
+    font-size: 0.85rem;
+    color: #888;
+    padding: 1.5rem 0;
+}
+
+/* ================= RESPONSIVO ================= */
+@media (max-width: 768px) {
+    .notes {
+        padding: 3rem 1.2rem 5rem;
+    }
+
+    .notes__title {
+        font-size: 2rem;
+    }
+
+    .notes__body {
+        font-size: 1rem;
+    }
+}
+
+/*Botao salvar*/
+
+/* ================= AÇÕES ================= */
+.notes__actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+/* Botão salvar */
+.notes__save-btn {
+    background: #f3f3f3;
+    border: 1px solid #e0e0e0;
+    padding: 0.45rem 0.9rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    color: #333;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: background 0.15s ease, border 0.15s ease;
+}
+
+.notes__save-btn:hover {
+    background: #eaeaea;
+}
+
+.notes__save-btn:active {
+    transform: scale(0.97);
+}
+
+/* Status */
+.notes__status {
+    font-size: 0.8rem;
+    color: #888;
+}
+
+.notes__status.saving {
+    color: #c28b00;
+}
+
+.notes__status.saved {
+    color: #2e7d32;
+}
+
+.notes__status.error {
+    color: #c62828;
+}
+
+
+.btn-toolbar {
+    display: flex;
+    gap: 0.4rem;
+    padding: 0.7rem 0.9rem;
+
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(12px);
+
+    border-radius: 18px;
+    border: 1px solid rgba(0,0,0,0.06);
+
+    box-shadow:
+        0 8px 30px rgba(0,0,0,0.05),
+        0 1px 2px rgba(0,0,0,0.04);
+}
+
+.btn-toolbar button {
+    width: 38px;
+    height: 36px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: transparent;
+    color: #444;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.btn-toolbar button:hover {
+    background: rgba(0,0,0,0.06);
+    transform: translateY(-2px);
+}
+
+.btn-toolbar button:active {
+    transform: scale(0.92);
+}
+
+.btn-toolbar button.active {
+    background: linear-gradient(135deg, #111, #2b2b2b);
+    color: white;
+}
+
+
+.btn-toolbar {
+    position: absolute;
+    display: none;
+
+    gap: 0.4rem;
+    padding: 0.6rem 0.8rem;
+
+    background: rgba(20, 20, 20, 0.95);
+    backdrop-filter: blur(12px);
+
+    border-radius: 14px;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+
+    z-index: 999;
+}
+
+.btn-toolbar button {
+    width: 34px;
+    height: 32px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: transparent;
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+    transition: 0.15s ease;
+}
+
+.btn-toolbar button:hover {
+    background: rgba(255,255,255,0.15);
+}
+
+/*codigo*/
+.code-block {
+    background: #0f172a;
+    color: #f8fafc;
+
+    padding: 16px;
+    margin: 12px 0;
+
+    border-radius: 12px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+
+    overflow-x: auto;
+
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+}
+
+.code-block code {
+    outline: none;
+    white-space: pre;
+}
+
+
+
+

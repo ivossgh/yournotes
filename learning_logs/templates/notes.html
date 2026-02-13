@@ -1,0 +1,104 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>YourNotes</title>
+
+    <meta name="csrf-token" content="{{ csrf_token }}">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Shadows+Into+Light&display=swap" rel="stylesheet">
+
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/comentario.css' %}">
+    <link rel="stylesheet" href="{% static 'css/notes.css' %}">
+    <link rel="stylesheet" href="{% static 'css/header.css' %}">
+    <link rel="stylesheet" href="{% static 'css/devocional_detail.css' %}">
+</head>
+
+<body>
+    {% include 'components/_header.html' %}
+
+    <main
+        class="notes"
+        id="app"
+        data-capitulo-id="{{ capitulo.id }}"
+        data-devocional-id="{{ devocional.id }}"
+        data-anotacao-id="{{ anotacao.id }}"
+    >
+        <!-- TOOLBAR -->
+        <div class="btn-toolbar">
+
+            <select id="fontSelector">
+                <option value="">Fonte</option>
+                <option value="Arial">Arial</option>
+                <option value="Georgia">Georgia</option>
+                <option value="Courier New">Courier</option>
+                <option value="Times New Roman">Times</option>
+                <option value="Patrick Hand">Patrick Hand ✍️</option>
+                <option value="Shadows Into Light">Shadows Into Light 🌿</option>
+            </select>
+
+            <button type="button" data-command="undo">↺</button>
+            <button type="button" data-command="bold"><b>B</b></button>
+            <button type="button" data-command="underline"><u>U</u></button>
+            <button type="button" data-command="italic"><i>I</i></button>
+
+            <button type="button" id="insertCodeBtn">{ }</button>
+
+            <button type="button" data-command="justifyLeft">L</button>
+            <button type="button" data-command="justifyCenter">C</button>
+            <button type="button" data-command="justifyRight">R</button>
+            <button type="button" data-command="justifyFull">J</button>
+            <button type="button" data-command="insertOrderedList">OL</button>
+            <button type="button" data-command="insertUnorderedList">UL</button>
+        </div>
+
+        <!-- EDITOR -->
+        <section class="notes__preview">
+
+            <input
+                class="notes__title"
+                type="text"
+                placeholder="Digite um título..."
+            >
+
+            <!-- 🔥 TROCA IMPORTANTE AQUI -->
+            <div
+                class="notes__body"
+                contenteditable="true"
+                data-placeholder="Comece a escrever..."
+            ></div>
+
+            <div class="notes__actions">
+                <button class="notes__save-btn" type="button">
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    Salvar
+                </button>
+
+                <span class="notes__status" id="notesStatus">
+                    Não salvo
+                </span>
+            </div>
+
+            {% if anotacao %}
+                <div id="persistent-comments">
+                    {% include 'comentariosCriar.html' %}
+                </div>
+            {% endif %}
+
+        </section>
+
+    </main>
+
+    {% include 'components/_footer.html' %}
+
+    <script src="{% static 'js/anotacao_editor.js' %}" type="module"></script>
+    <script src="{% static 'js/theme.js' %}" type="module"></script>
+
+</body>
+</html>

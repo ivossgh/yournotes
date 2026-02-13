@@ -1,0 +1,26 @@
+/* ================= FOOTER ================= */
+.custom-footer {
+    background-color: #f9f9f9; /* fundo suave e clean */
+    color: #333;               /* texto escuro, legível */
+    text-align: center;        /* centraliza o conteúdo */
+    padding: 1.5rem 1rem;      /* espaço interno */
+    font-size: 0.95rem;        /* tamanho confortável */
+    font-family: 'Inter', sans-serif; /* fonte moderna e clean */
+    border-top: 1px solid #e0e0e0;   /* linha sutil de separação */
+    position: relative;        /* caso precise posicionar elementos absolutos */
+}
+
+.custom-footer strong {
+    color: #111;              /* destaca o título */
+}
+
+.custom-footer p {
+    margin: 0;                /* remove margin padrão */
+    line-height: 1.6;         /* melhor leitura */
+}
+
+/* efeito sutil ao passar o mouse */
+.custom-footer:hover {
+    background-color: #f1f1f1;
+    transition: background-color 0.3s ease;
+}

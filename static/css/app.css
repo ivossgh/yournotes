@@ -1,0 +1,140 @@
+.devocionais-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+/* Grid de notas */
+.notes-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); /* igual ao devocionais */
+  gap: 1.2rem; /* igual ao devocionais */
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  position: relative;
+}
+
+/* Título acima do grid */
+.notes-list::before {
+  content: "Minhas Notas";
+  grid-column: 1 / -1;
+  font-size: .8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--text-muted);
+  margin-bottom: .3rem;
+}
+
+/* Card de cada nota */
+.note {
+  background: #f0f4f8; /* mesmo que devocionais */
+  border: 1px solid var(--notion-border);
+  border-radius: 14px;
+  padding: 1.2rem;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  position: relative;
+
+  transition:
+    border-radius .3s ease,
+    transform .2s ease,
+    box-shadow .2s ease;
+}
+
+/* Hover igual aos devocionais */
+.note:hover {
+  border-radius: 48px 6px 48px 6px;
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(0,0,0,.08);
+  background: #f0f4f8; /* mantém mesmo fundo ou ajusta se quiser um tom diferente */
+}
+
+/* Título da nota */
+.note-title {
+  font-size: .95rem; /* igual card-title */
+  font-weight: 600;
+  margin-bottom: .4rem;
+  color: var(--text-primary);
+}
+
+/* Conteúdo da nota */
+.note-content {
+  font-size: .85rem;
+  color: var(--text-secondary);
+  line-height: 1.5; /* Melhora a legibilidade para textos de 400 caracteres */
+  margin-bottom: .6rem;
+
+  /* Exibe aproximadamente 6 a 7 linhas, o que bate com 400 caracteres */
+  display: -webkit-box;
+  -webkit-line-clamp: 8; 
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.note {
+  min-height: 220px; /* Altura ideal para notas desse tamanho */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+/* Data ou metadados da nota */
+.note-date {
+  font-size: .75rem; /* igual card-meta */
+  color: var(--text-secondary);
+}
+
+.devocionais-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.2rem;
+  padding-top: 1.5rem;
+}
+.devocionais-grid::before {
+  content: "Minhas Anotacoes";
+  grid-column: 1 / -1;
+  font-size: .8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--text-muted);
+  margin-bottom: .3rem;
+}
+.devocional-card {
+  background: #f0f4f8; 
+  border: 1px solid var(--notion-border);
+  border-radius: 14px;
+  padding: 1.2rem;
+  text-decoration: none;
+  color: inherit;
+  position: relative;
+
+  transition:
+    border-radius .3s ease,
+    transform .2s ease,
+    box-shadow .2s ease;
+}
+
+.devocional-card:hover {
+  border-radius: 48px 6px 48px 6px;
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(0,0,0,.08);
+}
+
+.devocional-card .card-title {
+  font-size: .95rem;
+  font-weight: 600;
+  margin-bottom: .4rem;
+}
+
+.devocional-card .card-meta {
+  font-size: .75rem;
+  color: var(--text-secondary);
+}
