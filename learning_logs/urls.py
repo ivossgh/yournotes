@@ -5,6 +5,7 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
+    path("", views.devocional_list, name="home"),
     path('api/notas/create/', views.create_nota, name='nota_create'),
     path("api/notas/", views.listar_notas, name="api_listar_notas"),
 
